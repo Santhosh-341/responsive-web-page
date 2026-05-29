@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PouchPro - Premium Mobile Pouches</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="container">
+        <div class="logo">PouchPro</div>
+        <nav class="nav">
+          <ul class="nav-list">
+            <li><a href="#home" class="nav-link">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#services" class="nav-link">Services</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <h1 class="hero-title">Welcome to PouchPro</h1>
+          <p class="hero-subtitle">
+            Premium mobile pouches designed for style and protection
+          </p>
+          <button class="cta-button">Get Started</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="about" class="features">
+      <div class="container">
+        <h2 class="section-title">Why Choose PouchPro?</h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <h3>Premium Materials</h3>
+            <p>Durable and water-resistant fabrics protect your phone</p>
+          </div>
+          <div class="feature-card">
+            <h3>Perfect Fit</h3>
+            <p>Designed to fit all major smartphone sizes</p>
+          </div>
+          <div class="feature-card">
+            <h3>Stylish Design</h3>
+            <p>Modern aesthetics with vibrant color options</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <p>&copy; 2026 PouchPro. All rights reserved.</p>
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="Twitter">Twitter</a>
+            <a href="#" class="social-link" aria-label="LinkedIn">LinkedIn</a>
+            <a href="#" class="social-link" aria-label="GitHub">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Scroll Animation for Elements
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("animate-in");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      document
+        .querySelectorAll(".feature-card, .hero-content")
+        .forEach((el) => {
+          observer.observe(el);
+        });
+    </script>
+  </body>
+</html>
